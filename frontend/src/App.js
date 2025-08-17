@@ -597,7 +597,7 @@ const FieldAgentApp = () => {
               </div>
               {currentLocation && (
                 <Badge className="bg-green-100 text-green-800">
-                  <Navigation className="h-3 w-3 mr-1" />
+                  <NavigationIcon className="h-3 w-3 mr-1" />
                   Location Active
                 </Badge>
               )}
