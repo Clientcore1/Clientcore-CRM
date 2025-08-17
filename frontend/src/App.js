@@ -87,7 +87,9 @@ const AuthProvider = ({ children }) => {
 
   const login = async (credentials) => {
     try {
+      console.log('Login attempt with credentials:', credentials);
       const response = await axios.post(`${API}/login`, credentials);
+      console.log('Login response:', response.data);
       const { access_token, user: userData } = response.data;
       
       localStorage.setItem('token', access_token);
@@ -97,6 +99,7 @@ const AuthProvider = ({ children }) => {
       
       return { success: true };
     } catch (error) {
+      console.error('Login error:', error.response?.data);
       return { 
         success: false, 
         error: error.response?.data?.detail || 'Login failed' 
