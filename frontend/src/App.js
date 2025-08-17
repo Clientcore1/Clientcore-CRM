@@ -238,7 +238,7 @@ const Dashboard = () => {
                     </div>
                     {agent.current_location && (
                       <div className="flex items-center gap-2">
-                        <Navigation className="h-4 w-4" />
+                        <NavigationIcon className="h-4 w-4" />
                         Location: {agent.current_location.lat.toFixed(4)}, {agent.current_location.lng.toFixed(4)}
                       </div>
                     )}
