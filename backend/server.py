@@ -243,6 +243,11 @@ def check_permission(required_roles: List[UserRole]):
 
 # API Routes
 
+# Health check
+@api_router.get("/")
+async def root():
+    return {"message": "Client Core CRM API is running", "version": "1.0.0"}
+
 # Authentication Routes
 @api_router.post("/register", response_model=TokenResponse)
 async def register(user_data: UserCreate, current_user: User = Depends(check_permission([UserRole.director, UserRole.manager]))):
