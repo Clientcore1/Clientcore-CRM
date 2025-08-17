@@ -27,7 +27,7 @@ import {
   Calendar, 
   Phone, 
   Mail,
-  Navigation,
+  Navigation as NavigationIcon,
   Camera,
   FileText,
   Activity,
