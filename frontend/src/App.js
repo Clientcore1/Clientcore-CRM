@@ -130,9 +130,9 @@ const AuthProvider = ({ children }) => {
 // Login Component
 const LoginPage = () => {
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    role: ''
+    email: 'director@clientcore.com',
+    password: 'admin123',
+    role: 'director'
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -148,10 +148,12 @@ const LoginPage = () => {
     setLoading(true);
     setError('');
 
+    console.log('Attempting login with:', formData);
     const result = await login(formData);
     
     if (!result.success) {
       setError(result.error);
+      console.error('Login failed:', result.error);
     }
     
     setLoading(false);
@@ -183,18 +185,20 @@ const LoginPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="role">Select Your Role</Label>
-              <Select value={formData.role} onValueChange={(value) => setFormData({ ...formData, role: value })}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Choose your role" />
-                </SelectTrigger>
-                <SelectContent>
-                  {roleOptions.map((role) => (
-                    <SelectItem key={role.value} value={role.value}>
-                      {role.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <select
+                id="role"
+                value={formData.role}
+                onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+              >
+                <option value="">Choose your role</option>
+                {roleOptions.map((role) => (
+                  <option key={role.value} value={role.value}>
+                    {role.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="space-y-2">
@@ -233,9 +237,10 @@ const LoginPage = () => {
           </form>
 
           <div className="mt-6 text-center text-sm text-gray-600">
-            <p>Demo Credentials:</p>
+            <p><strong>Demo Credentials:</strong></p>
             <p>Email: director@clientcore.com</p>
             <p>Password: admin123</p>
+            <p>Role: Director</p>
           </div>
         </CardContent>
       </Card>
